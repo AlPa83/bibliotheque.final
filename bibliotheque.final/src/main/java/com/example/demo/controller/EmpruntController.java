@@ -40,10 +40,7 @@ public class EmpruntController {
     }
 
     // GET - Emprunts d’un membre spécifique
-    @GetMapping("/membres/{membreId}")
-    public List<Emprunt> getEmpruntsByMembre(@PathVariable Long membreId) {
-        return empruntService.getEmpruntsByMembre(membreId);
-    }
+
 
     // POST - Créer un emprunt
     @PostMapping
