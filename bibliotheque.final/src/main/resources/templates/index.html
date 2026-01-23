@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <title>Gestionnaire de Bibliothèque</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+
 </head>
 <body>
 
@@ -11,12 +13,12 @@
         <h1>Bibliothèque</h1>
 
         <nav>
-            <button onclick="chargerLivres()">Livres</button>
-            <button onclick="chargerMembres()">Membres</button>
-            <button onclick="chargerEmprunts()">Emprunts en cours</button>
-            <button onclick="chargerEmpruntsEnRetard()">Emprunts en retard</button>
-            <button onclick="chargerEmpruntsParMembre()">Emprunts par membre</button>
-        </nav>
+    <button data-vue="livres" onclick="chargerLivres()">Livres</button>
+    <button data-vue="membres" onclick="chargerMembres()">Membres</button>
+    <button data-vue="emprunts" onclick="chargerEmprunts()">Emprunts en cours</button>
+    <button data-vue="retard" onclick="chargerEmpruntsEnRetard()">Emprunts en retard</button>
+    <button data-vue="empruntsMembre" onclick="chargerEmpruntsParMembre()">Emprunts par membre</button>
+</nav>
     </header>
 
     <main>

@@ -1,0 +1,207 @@
+/* =====================
+   RESET + VARIABLES
+===================== */
+:root {
+    --bg-main: #0f1115;
+    --bg-card: #161a22;
+    --bg-header: #0b0d12;
+    --accent: #5dade2;
+    --accent-hover: #85c1e9;
+    --text-main: #eaecee;
+    --text-muted: #9aa4b2;
+    --border: #262b36;
+    --success: #2ecc71;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* =====================
+   PAGE
+===================== */
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* =====================
+   HEADER
+===================== */
+header {
+    background: linear-gradient(135deg, #0b0d12, #131722);
+    padding: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* =====================
+   NAVIGATION
+===================== */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav button {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 14px;
+    position: relative;
+    transition: all 0.25s ease;
+}
+
+/* HOVER */
+nav button:hover {
+    background-color: rgba(93, 173, 226, 0.15);
+    border-color: var(--accent);
+}
+
+/* BOUTON ACTIF */
+nav button.active {
+    background-color: var(--accent);
+    color: #0b0d12;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(93, 173, 226, 0.6);
+}
+
+/* =====================
+   MAIN
+===================== */
+main {
+    padding: 30px;
+}
+
+/* =====================
+   CONTENU DYNAMIQUE
+===================== */
+#contenu {
+    background-color: var(--bg-card);
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#contenu h2 {
+    margin-bottom: 18px;
+    color: var(--accent);
+}
+
+/* =====================
+   FILTRES / RECHERCHE
+===================== */
+input[type="text"],
+select {
+    background-color: #0f131c;
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+/* EFFET COOL AU TYPING */
+input[type="text"]:focus {
+    border-color: var(--accent);
+    box-shadow: 
+        0 0 0 2px rgba(93, 173, 226, 0.2),
+        0 0 18px rgba(93, 173, 226, 0.3);
+    transform: scale(1.02);
+}
+
+/* SELECT */
+select:hover {
+    border-color: var(--accent);
+}
+
+input,
+select {
+    margin-bottom: 12px;
+}
+
+/* =====================
+   TABLES
+===================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+th {
+    background-color: #1d2330;
+    color: var(--accent);
+    padding: 10px;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+tr {
+    transition: background 0.2s ease;
+}
+
+tr:hover {
+    background-color: rgba(93, 173, 226, 0.08);
+}
+
+/* =====================
+   COMPTEUR DE LIVRES
+   (utilise data-count)
+===================== */
+h2[data-count]::after {
+    content: attr(data-count);
+    margin-left: 12px;
+    background-color: var(--success);
+    color: #0b0d12;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* =====================
+   MESSAGES
+===================== */
+p {
+    color: var(--text-muted);
+}
+
+p[style*="color:red"] {
+    color: #e74c3c !important;
+    font-weight: bold;
+}

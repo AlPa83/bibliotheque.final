@@ -14,36 +14,28 @@ public class EmpruntService {
     @Autowired
     private EmpruntRepository empruntRepository;
 
-    // GET - Liste complète
     public List<Emprunt> getAllEmprunts() {
         return empruntRepository.findAll();
     }
 
-    // GET - Recherche par id
     public Emprunt getEmpruntById(Long id) {
-        return empruntRepository.findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException("Emprunt non trouvé avec id : " + id)
-                );
+        return empruntRepository.findById(id).orElse(null);
     }
 
-    // GET - Emprunts en cours
     public List<Emprunt> getEmpruntsEnCours() {
         return empruntRepository.findByDateRetourEffectiveIsNull();
     }
 
-    // GET - Emprunts en retard
     public List<Emprunt> getEmpruntsEnRetard() {
         return empruntRepository
                 .findByDateRetourEffectiveIsNullAndDateRetourPrevueBefore(LocalDate.now());
     }
 
-    // GET - Emprunts d’un membre spécifique
-    public List<Emprunt> getEmpruntsByMembre(Long membreId) {
-        return empruntRepository.findByMembreId(membreId);
+
+    public List<Emprunt> getEmpruntsByMembre(Long idMembre) {
+        return empruntRepository.findByMembreId(idMembre);
     }
 
-    // POST - Créer un emprunt
     public Emprunt createEmprunt(Emprunt emprunt) {
         return empruntRepository.save(emprunt);
     }

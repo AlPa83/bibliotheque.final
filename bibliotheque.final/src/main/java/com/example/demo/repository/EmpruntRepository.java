@@ -15,5 +15,4 @@ public interface EmpruntRepository extends JpaRepository<Emprunt, Long> {
     List<Emprunt> findByDateRetourEffectiveIsNullAndDateRetourPrevueBefore(LocalDate date);
 
     List<Emprunt> findByMembreId(Long membreId);
-
 }
